@@ -1,0 +1,10 @@
+Write a short notebook for students, as a Google Colab notebook, that creates a LangSmith dataset from a CSV file. Only the upload: no agent, no evaluators, no model calls.
+- Install langsmith.
+- Read LANGSMITH_API_KEY from Colab secrets with google.colab.userdata, set it in os.environ and create a langsmith Client. Mention LANGSMITH_ENDPOINT for EU accounts. No OpenAI key.
+- Download data/brightloop-emails.csv from the GitHub repo ronihorowitz/self-improving-agent (raw URL, branch main) with urllib.request.urlretrieve, and print the first row, column by column.
+- Create the dataset "brightloop-emails" with client.create_dataset, and send all the rows in one client.create_examples call: inputs = email; outputs = action and reply; split = the split column. Explain each of the three, and that the agent never sees the outputs.
+- Say that a second run stops with an error because the dataset already exists, and that to start again you delete the dataset in LangSmith.
+- Check the result: count the examples in the train split (16) and the holdout split (8) with client.list_examples, and print the dataset's URL.
+- Say that the store, the customers and the emails are invented.
+- Start the notebook with an "Open in Colab" badge linking to 1-upload-examples.ipynb in the GitHub repo ronihorowitz/self-improving-agent.
+- Explain each part in short markdown cells. Keep notebook outputs cleared.

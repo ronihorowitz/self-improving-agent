@@ -1,0 +1,23 @@
+# Self-improving agent: evaluation and improvement with LangSmith
+
+Examples for the agents course. A support agent of **Brightloop Electronics**, an invented electronics store, answers customer emails. We decide what a good answer is, measure the agent against it in LangSmith, and use the measurement to improve the agent.
+
+## Running in Google Colab
+
+Add this secret in Colab (the key icon in the left sidebar) and give the notebook access to it:
+
+- `LANGSMITH_API_KEY` (create one at https://smith.langchain.com, under Settings → API Keys)
+
+## Notebooks
+
+| Notebook | What it shows | |
+|---|---|---|
+| [1-upload-examples.ipynb](1-upload-examples.ipynb) | Create a LangSmith dataset from a CSV file: 24 customer emails with the support lead's action and reply, split into `train` (16) and `holdout` (8). | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ronihorowitz/self-improving-agent/blob/main/1-upload-examples.ipynb) |
+
+## Files
+
+- `data/brightloop-emails.csv`: the examples, with the columns `email`, `action`, `reply` and `split`. You can also import it by hand in LangSmith, under **Datasets & Experiments**.
+- `prompts/`: the prompt that builds each notebook.
+- `AGENTS.md`: guidelines for coding agents working on this repository (`CLAUDE.md` points to it).
+
+The store, the customers and the emails are invented for teaching.
