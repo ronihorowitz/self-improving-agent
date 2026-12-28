@@ -1,0 +1,13 @@
+Write a short notebook for students, as a Google Colab notebook, that runs the first LangSmith experiment on the Brightloop support agent and gives a baseline score. Only the baseline: no LLM judge, no improvement loop, and no use of the holdout split.
+- Install langsmith, langchain and langchain-openai.
+- Say that 1-upload-examples.ipynb must be run once before, because it creates the "brightloop-emails" dataset.
+- Read OPENAI_API_KEY and LANGSMITH_API_KEY from Colab secrets with google.colab.userdata, set them in os.environ and create a langsmith Client. Mention LANGSMITH_ENDPOINT for EU accounts.
+- Define GENESIS, the first system prompt: the role, the five actions (explain_policy, refund_or_replace, store_credit, ask_for_info, escalate) with one line each, "follow the policy, never invent rules", and the condensed store policy. Use the exact text from the lecture slide.
+- Build the agent as one model call with structured output: init_chat_model("openai:gpt-6-luna") with a Pydantic class SupportAnswer (action: a Literal of the five values, reply: str). make_agent(prompt) returns a function that takes inputs and returns a dict with action and reply. Explain that the action is a label, not a tool call.
+- Try the agent on one train example, and print the email, the agent's answer and the lead's answer.
+- Define the evaluator action_match(outputs, reference_outputs), which compares the two actions. Explain that LangSmith fills in the arguments by name.
+- Run client.evaluate on the train split only, with evaluators=[action_match], experiment_prefix="genesis" and max_concurrency=4. The evaluator and this call are the same code as on the lecture slides.
+- Print how many actions were correct out of 16, and for each miss the email, the agent's action and the lead's action. Say that the score can change a little between runs.
+- End with where to look in LangSmith, and two questions: what does the lead do that the prompt doesn't mention, and what does action_match not check? Don't give the answers, and don't spell out the lead's unwritten rules.
+- Start the notebook with an "Open in Colab" badge linking to 2-first-experiment.ipynb in the GitHub repo ronihorowitz/self-improving-agent.
+- Explain each part in short markdown cells. Keep notebook outputs cleared.

@@ -4,15 +4,17 @@ Examples for the agents course. A support agent of **Brightloop Electronics**, a
 
 ## Running in Google Colab
 
-Add this secret in Colab (the key icon in the left sidebar) and give the notebook access to it:
+Add these secrets in Colab (the key icon in the left sidebar) and give the notebook access to them:
 
 - `LANGSMITH_API_KEY` (create one at https://smith.langchain.com, under Settings → API Keys)
+- `OPENAI_API_KEY` (needed from the second notebook on)
 
 ## Notebooks
 
 | Notebook | What it shows | |
 |---|---|---|
 | [1-upload-examples.ipynb](1-upload-examples.ipynb) | Create a LangSmith dataset from a CSV file: 24 customer emails with the support lead's action and reply, split into `train` (16) and `holdout` (8). | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ronihorowitz/self-improving-agent/blob/main/1-upload-examples.ipynb) |
+| [2-first-experiment.ipynb](2-first-experiment.ipynb) | Run the support agent on the 16 `train` emails with `evaluate`, and check its actions against the support lead's with a code evaluator. The result is the baseline score. | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ronihorowitz/self-improving-agent/blob/main/2-first-experiment.ipynb) |
 
 ## Files
 
